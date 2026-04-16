@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Link Preview Meta Tags (Open Graph) -->
+    <meta property="og:title" content="Surekha & Kalyan's Wedding Invitation">
+    <meta property="og:description" content="We invite you to share in the joy of our wedding on Saturday, 06th May 2026.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80">
+    <meta property="og:url" content="https://your-wedding-website.com">
+    <meta property="og:type" content="website">
+    
+    <title>Wedding Invitation | Surekha & Kalyan</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for elegant typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #ffffff;
+            margin: 0;
+            overflow: hidden; /* Hide scrollbars for full-screen effect */
+        }
+        .font-script {
+            font-family: 'Great Vibes', cursive;
+        }
+        .font-serif-elegant {
+            font-family: 'Playfair Display', serif;
+        }
+        #petalCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; /* Let clicks pass through the canvas */
+            z-index: 0;
+        }
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="bg-white flex items-center justify-center min-h-screen relative text-gray-800">
+
+    <!-- Canvas for falling petals background -->
+    <canvas id="petalCanvas"></canvas>
+
+    <!-- Invitation Content -->
+    <div class="content-wrapper text-center px-6 py-12 max-w-3xl w-full bg-white/70 backdrop-blur-sm rounded-3xl border border-rose-100 shadow-2xl mx-4">
+        
+        <p class="text-sm md:text-base tracking-[0.2em] uppercase text-rose-500 font-semibold mb-6">
+            Together with our families
+        </p>
+        
+        <h1 class="text-6xl md:text-8xl font-script text-rose-600 mb-2 leading-tight">
+            Surekha <span class="text-4xl md:text-6xl text-gray-400 mx-2">&</span> Kalyan
+        </h1>
+        
+        <p class="font-serif-elegant text-xl md:text-2xl text-gray-600 mb-10 italic">
+            invite you to share in the joy of our wedding
+        </p>
+        
+        <div class="space-y-6 font-serif-elegant">
+            <div>
+                <p class="text-xl font-semibold text-gray-800">Saturday, 06<sup>th</sup> May 2026</p>
+                <p class="text-lg text-rose-500 font-medium mt-1">at 12:35 PM</p>
+            </div>
+            
+            <div class="w-16 h-px bg-rose-300 mx-auto my-6"></div>
+            
+            <div>
+                <p class="text-xl font-semibold text-gray-800">Ichchhamani Mangal Karyalaya</p>
+                <p class="text-base text-gray-600">Ashok Nagar Phata, Shrirampur</p>
+                
+                <!-- Venue Location Map Button -->
+                <a href="https://maps.app.goo.gl/wHQmNHdqswTYu9Rq7" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center mt-4 px-5 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-full text-sm transition-colors duration-300 border border-rose-200">
+                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                    View on Map
+                </a>
+            </div>
+        </div>
+        
+    </div>
+
+    <!-- JavaScript for Petal Animation -->
+    <script>
+        const canvas = document.getElementById('petalCanvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let petals = [];
+
+        // Adjust canvas size to window size
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        // Petal Class
+        class Petal {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = (Math.random() * height) - height; // Start above screen
+                this.w = 12 + Math.random() * 15; // Width
+                this.h = 20 + Math.random() * 20; // Height
+                this.opacity = 0.4 + Math.random() * 0.5;
+                this.speedX = -1.5 + Math.random() * 3; // Drift left or right
+                this.speedY = 1.5 + Math.random() * 2.5; // Fall speed
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = -2 + Math.random() * 4;
+                
+                // Array of beautiful rose/pink colors
+                const colors = [
+                    '#fda4af', // Rose 300
+                    '#fb7185', // Rose 400
+                    '#f43f5e', // Rose 500
+                    '#ffe4e6', // Rose 100
+                    '#fecdd3'  // Rose 200
+                ];
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation * Math.PI / 180);
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = this.color;
+                
+                // Draw a petal-like shape using bezier curves
+                ctx.beginPath();
+                ctx.moveTo(0, -this.h / 2);
+                ctx.quadraticCurveTo(this.w / 2, -this.h / 4, this.w / 2, 0);
+                ctx.quadraticCurveTo(this.w / 2, this.h / 2, 0, this.h / 2);
+                ctx.quadraticCurveTo(-this.w / 2, this.h / 2, -this.w / 2, 0);
+                ctx.quadraticCurveTo(-this.w / 2, -this.h / 4, 0, -this.h / 2);
+                ctx.fill();
+                
+                ctx.restore();
+            }
+
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                this.rotation += this.rotationSpeed;
+
+                // Reset petal to top if it falls below screen
+                if (this.y > height + this.h) {
+                    this.y = -this.h;
+                    this.x = Math.random() * width;
+                }
+                
+                // Wrap around horizontally to keep a continuous flow
+                if (this.x > width + this.w) {
+                    this.x = -this.w;
+                } else if (this.x < -this.w) {
+                    this.x = width + this.w;
+                }
+            }
+        }
+
+        // Initialize petals
+        const petalCount = window.innerWidth < 768 ? 40 : 80; // Fewer petals on mobile
+        for (let i = 0; i < petalCount; i++) {
+            petals.push(new Petal());
+        }
+
+        // Animation Loop
+        function animate() {
+            // Clear canvas completely each frame
+            ctx.clearRect(0, 0, width, height);
+            
+            // Update and draw all petals
+            petals.forEach(petal => {
+                petal.update();
+                petal.draw();
+            });
+            
+            requestAnimationFrame(animate);
+        }
+
+        // Start animation after window loads
+        window.onload = function() {
+            animate();
+        };
+    </script>
+</body>
+</html>
